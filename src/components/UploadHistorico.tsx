@@ -163,8 +163,7 @@ export default function UploadHistorico({
           Onde encontro meu histórico?
         </summary>
         <p className="mt-2 text-gray-600">
-          Entre no SIGAA, abra o Portal do Discente, vá em Ensino &rarr; Emitir Histórico e salve o PDF no
-          seu computador.
+          Entre no SIGAA, abra o Portal do Discente e clique na aba Ensino &rarr; Consultar Histórico (ou na opção Histórico Acadêmico). Depois, salve o PDF no seu computador.
         </p>
       </details>
     </section>
