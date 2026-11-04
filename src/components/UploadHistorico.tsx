@@ -157,6 +157,27 @@ export default function UploadHistorico({
           {mensagem}
         </p>
       )}
+      
+      <p className="flex items-center justify-center gap-2 text-center text-sm text-gray-600">
+  <svg
+    aria-hidden="true"
+    className="shrink-0"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="5" y="11" width="14" height="9" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </svg>
+  <span className="text-gray-700">
+    O arquivo é lido no seu navegador e não é enviado a nenhum servidor.
+  </span>
+</p>
 
       <details className="text-sm">
         <summary className="cursor-pointer font-medium underline-offset-4 hover:underline">
