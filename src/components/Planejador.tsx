@@ -147,21 +147,22 @@ export default function Planejador({ ctx }: { ctx: Contexto }) {
         {carrinho.length === 0 ? (
           <p className="text-sm text-gray-500">Adicione disciplinas aptas para montar a grade.</p>
         ) : (
-          <ul className="mb-3 text-sm">
+          <ul className="mb-4 divide-y divide-gray-200 rounded-md border border-gray-200 text-sm">
             {carrinho.map((t) => (
-              <li key={idTurma(t)} className="flex items-center gap-2">
-                <span>{t.nome}</span>
-                <span className="font-mono text-xs text-gray-500">{t.horario}</span>
-                <button
-                  className="cursor-pointer rounded-md bg-red-600 px-3 py-1 text-xs font-medium text-white transition hover:bg-red-700"
-                  onClick={() => remover(t)}>
-                  Remover
-                </button>
-              </li>
-            ))}
+                <li key={idTurma(t)} className="flex items-center justify-between gap-4 px-3 py-2">
+                  <div className="min-w-0">
+                    <p className="font-medium">{t.nome}</p>
+                    <p className="font-mono text-xs text-gray-500">{t.horario}</p>
+                  </div>
+                  <button
+                    className="shrink-0 rounded-md bg-red-600 px-3 py-1 text-xs font-medium text-white transition hover:bg-red-700"
+                    onClick={() => remover(t)}>
+                    Remover
+                  </button>
+                </li>
+              ))}
           </ul>
         )}
-
         <div className="overflow-x-auto rounded border">
           <table className="w-full table-fixed text-xs">
             <thead className="bg-gray-50 text-gray-500">
