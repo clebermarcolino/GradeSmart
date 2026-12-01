@@ -60,7 +60,7 @@ const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const num = (s: string) => Number(s.replace(",", "."));
 
 const RE_SITUACAO_FIM =
-  /\s+(MATRICULADO(?:\s+EQUIVALENTE)?|APROVADO|REPROVADO(?:\s+POR\s+\S+)?|TRANCADO|CANCELADO|EQUIVAL[EÊ]NCIA|APROVEITADO|DISPENSADO|PENDENTE)\s*$/i;
+  /\s+(MATRICULADO(?:\s+EQUIVALENTE)?|APROVADO|REP(?:ROVADO)?\.?(?:\s+POR\s+\S+|\s+(?:FALTAS?|NOTAS?|M[EÉ]DIA))?|TRANCADO|CANCELADO|EQUIVAL[EÊ]NCIA|APROVEITADO|DISPENSADO|PENDENTE)\s*$/i;
 
 const RE_LINHA =
   /^(?<codigo>[A-Z]{3,5}\d{4,5}|\d{7})\s+(?<nome>.+?)\s+(?<ch>\d{1,3})\s+(?<tipo>[A-Z]{2})(?:\s+(?<ano>\d{4}\.\d|---))?(?:\s+(?<turma>\d{1,2}|---))?(?:\s+(?<nota>\d{1,2}[.,]\d|---))?$/;
@@ -73,7 +73,7 @@ function normalizarSituacao(bruta: string): { situacao: Situacao; via_equivalent
     return { situacao: "MATRICULADO", via_equivalente: s.includes("EQUIVALENTE") };
   }
   if (s.startsWith("EQUIVALENCIA")) return { situacao: "EQUIVALÊNCIA", via_equivalente: false };
-  if (s.startsWith("REPROVADO")) return { situacao: "REPROVADO", via_equivalente: false };
+  if (s.startsWith("REP")) return { situacao: "REPROVADO", via_equivalente: false };
   if (s === "DISPENSADO") return { situacao: "APROVEITADO", via_equivalente: false };
   return { situacao: s as Situacao, via_equivalente: false };
 }
