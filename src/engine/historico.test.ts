@@ -132,6 +132,11 @@ describe("robustez", () => {
     expect(d?.situacao).toBe("REPROVADO");
   });
 
+  it("REP. FALTA (abreviação do SIGAA) vira REPROVADO", () => {
+    const d = parseLinhaDisciplina("8108103 EMPREENDEDORISMO 45 EC 2026.1 01 0.0 REP. FALTA", "X");
+    expect(d).toMatchObject({ codigo: "8108103", ch: 45, situacao: "REPROVADO", nota: 0 });
+  });
+
   it("não confunde 'Currículo: 0722009' com disciplina", () => {
     expect(parseHistorico(["Currículo: 0722009"]).avisos).toEqual([]);
   });
